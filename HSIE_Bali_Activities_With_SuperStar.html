@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSIE Year 6 - History & Origins of Bali</title>
+<style>
+:root{
+  --red:#9f201a;
+  --red2:#c94832;
+  --orange:#ef9b50;
+  --green:#2f7a5b;
+  --cream:#fff8ef;
+  --ink:#263238;
+  --muted:#667085;
+  --line:#eadbca;
+  --card:#ffffff;
+  --shadow:0 14px 36px rgba(66,37,19,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%,rgba(239,155,80,.13),transparent 24%),
+    radial-gradient(circle at 100% 12%,rgba(47,122,91,.10),transparent 22%),
+    var(--cream);
+  color:var(--ink);
+}
+header{
+  color:#fff;
+  padding:42px 22px 30px;
+  background:linear-gradient(135deg,#7d1613,#a72a21 52%,#dc7144);
+  position:relative;
+  overflow:hidden;
+}
+header:before{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:30px solid rgba(255,255,255,.07);
+  border-radius:50%;
+  right:-70px;top:-80px;
+}
+.wrap{max-width:1120px;margin:auto}
+.eyebrow{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;opacity:.9}
+h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:10px 0 12px}
+.subtitle{max-width:850px;font-size:17px;line-height:1.6;opacity:.95}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.pill{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:13px;font-weight:800}
+
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,248,239,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{
+  display:flex;gap:8px;overflow:auto;padding:10px 18px
+}
+nav button{
+  white-space:nowrap;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-size:13px;font-weight:900;padding:9px 12px;border-radius:999px;cursor:pointer
+}
+nav button:hover,nav button.active{background:#f3e4d5;color:var(--red)}
+
+main{padding:28px 18px 60px}
+.screen{display:none;animation:fade .22s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero-card,.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+.hero-card{padding:24px;margin-bottom:18px}
+.card{padding:22px;margin-bottom:18px}
+.module-kicker{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px
+}
+.module-no{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;background:var(--red);font-weight:900
+}
+.duration{
+  display:inline-block;background:var(--ink);color:#fff;border-radius:999px;
+  padding:7px 11px;font-size:12px;font-weight:900
+}
+h2{font-size:30px;margin:8px 0 10px}
+h3{font-size:16px;text-transform:uppercase;letter-spacing:.07em;color:var(--red);margin:18px 0 8px}
+p,li{line-height:1.65}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prompt{
+  background:#edf7f2;border-left:4px solid var(--green);
+  border-radius:12px;padding:14px 16px;font-weight:700
+}
+textarea,input{
+  width:100%;font:inherit;padding:12px;border:1px solid #d9c7b5;
+  border-radius:10px;background:#fff
+}
+textarea{min-height:115px;resize:vertical}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.action{
+  border:0;border-radius:12px;padding:10px 14px;font-weight:900;cursor:pointer
+}
+.primary{background:var(--red);color:#fff}
+.secondary{background:#f2eadf;color:var(--ink)}
+.success{background:var(--green);color:#fff}
+.module-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
+}
+.module-card{
+  padding:18px;border:1px solid var(--line);border-radius:17px;background:#fff;
+  box-shadow:var(--shadow);cursor:pointer;transition:.18s transform,.18s box-shadow
+}
+.module-card:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(66,37,19,.15)}
+.module-card strong{display:block;font-size:18px;margin-bottom:6px}
+.module-card small{color:var(--muted);font-weight:700}
+.progress-shell{height:12px;background:#eee3d4;border-radius:99px;overflow:hidden;margin-top:12px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));transition:.3s}
+.event-pool,.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.event{padding:12px;background:#fff;border:1px solid #ddd;border-radius:12px;cursor:grab;font-size:14px}
+.slot{min-height:70px;padding:10px;border:2px dashed #d9c7b5;border-radius:12px;background:#fffdf9}
+.slot strong{display:block;color:var(--red);font-size:12px;margin-bottom:6px}
+.correct{border-color:#67a985;background:#f1faf5}
+.wrong{border-color:#d86f61;background:#fff3f1}
+.postcard{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d9c7b5;border-radius:14px;overflow:hidden;background:#fffdf9}
+.postcard>div{padding:18px;min-height:190px}
+.postcard>div:first-child{border-right:1px dashed #cdb7a1}
+.exit-option{
+  padding:14px;border-radius:14px;background:#f8f4ee;border:2px solid transparent;cursor:pointer
+}
+.exit-option.active{border-color:var(--green);background:#eff8f3}
+.homework-box{
+  background:linear-gradient(135deg,#fff7ea,#f7efe4);
+  border:1px solid #ecd5bc;border-radius:18px;padding:18px
+}
+.footer-note{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media(max-width:800px){
+ .grid2,.grid3,.module-list,.event-pool,.timeline,.postcard{grid-template-columns:1fr}
+ .postcard>div:first-child{border-right:0;border-bottom:1px dashed #cdb7a1}
+}
+@media print{
+ nav,.btnrow{display:none!important}
+ body{background:#fff}
+ .screen{display:block!important;page-break-after:always}
+ .card,.hero-card{box-shadow:none}
+}
+
+.superstar-board{
+  display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start
+}
+.star-card{
+  background:linear-gradient(135deg,#fff7d8,#fff1b8);
+  border:1px solid #ead387;border-radius:20px;padding:20px
+}
+.star-name{
+  font-size:24px;font-weight:900;color:var(--red);margin:8px 0 4px
+}
+.score{
+  font-size:54px;line-height:1;font-weight:1000;color:var(--green);margin:8px 0
+}
+.bonus-list{display:grid;gap:10px}
+.bonus-row{
+  display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;
+  border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff
+}
+.bonus-label strong{display:block}
+.bonus-label small{color:var(--muted)}
+.counter{
+  min-width:38px;text-align:center;font-weight:900;font-size:18px
+}
+.star-result{
+  margin-top:14px;padding:12px 14px;border-radius:12px;background:#eef7f2;
+  border-left:4px solid var(--green);font-weight:800
+}
+@media(max-width:800px){.superstar-board{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Year 6 HSIE • 40-minute lesson + homework</div>
+    <h1>History & Origins of Bali</h1>
+    <div class="subtitle">An activity-based lesson website based on the lesson plan. Each stage is presented as its own named module, with a separate homework module.</div>
+    <div class="meta">
+      <span class="pill">HT3-1 Historical understanding</span>
+      <span class="pill">HT3-3 Change & continuity</span>
+      <span class="pill">HT3-5 Historical inquiry</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap" id="nav">
+    <button data-target="overview">Overview</button>
+    <button data-target="m1">Bali Explorer</button>
+    <button data-target="m2">Journey Through Bali’s Past</button>
+    <button data-target="m3">Timeline Detectives</button>
+    <button data-target="m4">Postcard from Bali</button>
+    <button data-target="m5">Change & Continuity Circle</button>
+    <button data-target="m6">Tree of Knowledge</button>
+    <button data-target="m7">Bali Then & Now</button>
+    <button data-target="m8">Lesson Super Star</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="screen active" id="overview">
+  <div class="hero-card">
+    <h2>Lesson Activities</h2>
+    <p>Each activity opens separately. The six classroom activities total <strong>40 minutes</strong>; homework is completed after the lesson.</p>
+    <div class="progress-shell"><div class="progress" id="progress"></div></div>
+    <p id="progressText" style="font-size:13px;color:var(--muted)">0 of 8 activities complete</p>
+  </div>
+  <div class="module-list">
+    <div class="module-card" onclick="go('m1')"><strong>Bali Explorer</strong><small>Warm-up • 5 min</small><p>Locate Bali and activate prior knowledge.</p></div>
+    <div class="module-card" onclick="go('m2')"><strong>Journey Through Bali’s Past</strong><small>Guided learning • 7 min</small><p>Learn the major turning points in Bali's history.</p></div>
+    <div class="module-card" onclick="go('m3')"><strong>Timeline Detectives</strong><small>Collaborative work • 8 min</small><p>Sequence important events in chronological order.</p></div>
+    <div class="module-card" onclick="go('m4')"><strong>Postcard from Bali</strong><small>Independent learning • 10 min</small><p>Represent culture and historical learning creatively.</p></div>
+    <div class="module-card" onclick="go('m5')"><strong>Change & Continuity Circle</strong><small>Wrap-up • 5 min</small><p>Explain what changed and what continued.</p></div>
+    <div class="module-card" onclick="go('m6')"><strong>Tree of Knowledge</strong><small>Exit ticket • 5 min</small><p>Reflect on one learning, question, or interesting idea.</p></div>
+    <div class="module-card" onclick="go('m7')"><strong>Bali Then & Now</strong><small>Homework</small><p>Connect one historical event to Bali today.</p></div>
+    <div class="module-card" onclick="go('m8')"><strong>Lesson Super Star</strong><small>Teacher bonus board</small><p>Type a student name and award bonus points for lesson habits and achievement.</p></div>
+  </div>
+</section>
+
+<section class="screen" id="m1">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">1</span><span class="duration">5 min</span></div>
+    <h2>Bali Explorer</h2>
+    <p><strong>Module type:</strong> Warm-up / Starter Activity</p>
+    <div class="grid2">
+      <div>
+        <h3>Teacher moves</h3>
+        <ol>
+          <li>Show a map of Indonesia and highlight Bali.</li>
+          <li>Briefly discuss Bali's location, geography and its significance as a cultural hub.</li>
+          <li>Ask students what they already know about Bali.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Student challenge</h3>
+        <div class="prompt">Think–Pair–Share: write one thing you know about Bali and one thing you wonder.</div>
+        <textarea id="m1text" placeholder="I know… / I wonder…"></textarea>
+      </div>
+    </div>
+    <div class="btnrow"><button class="action success" onclick="complete('m1',this)">Mark Bali Explorer complete</button><button class="action secondary" onclick="go('m2')">Next module →</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m2">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">2</span><span class="duration">7 min</span></div>
+    <h2>Journey Through Bali's Past</h2>
+    <p><strong>Module type:</strong> Guided Learning</p>
+    <div class="grid2">
+      <div>
+        <h3>Five key turning points</h3>
+        <ul>
+          <li><strong>c. 2000 BCE:</strong> Arrival of Austronesian peoples.</li>
+          <li><strong>1st–5th centuries:</strong> Hindu and Buddhist influences spread through contact with Indian traders.</li>
+          <li><strong>14th century:</strong> Bali becomes part of the Majapahit Empire.</li>
+          <li><strong>19th–early 20th centuries:</strong> Dutch colonisation affects political control.</li>
+          <li><strong>Bali today:</strong> tourism develops while cultural identity remains important.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Active listening notes</h3>
+        <label>One cultural influence</label><input placeholder="Example…">
+        <br><br>
+        <label>One political change</label><input placeholder="Example…">
+        <br><br>
+        <label>One example of continuity</label><input placeholder="What remained important?">
+      </div>
+    </div>
+    <div class="btnrow"><button class="action success" onclick="complete('m2',this)">Mark Journey Through Bali’s Past complete</button><button class="action secondary" onclick="go('m3')">Next module →</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m3">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">3</span><span class="duration">8 min</span></div>
+    <h2>Timeline Detectives</h2>
+    <p><strong>Module type:</strong> Collaborative Work</p>
+    <p class="prompt">Work in pairs. Drag each historical event to the correct date, then check the timeline.</p>
+    <div class="event-pool" id="eventPool"></div>
+    <h3>Timeline</h3>
+    <div class="timeline" id="timeline"></div>
+    <div class="btnrow">
+      <button class="action primary" onclick="checkTimeline()">Check timeline</button>
+      <button class="action secondary" onclick="resetTimeline()">Reset</button>
+      <button class="action success" onclick="complete('m3',this)">Mark Timeline Detectives complete</button>
+      <button class="action secondary" onclick="go('m4')">Next module →</button>
+    </div>
+    <p id="timelineFeedback" style="font-weight:900"></p>
+  </div>
+</section>
+
+<section class="screen" id="m4">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">4</span><span class="duration">10 min</span></div>
+    <h2>Postcard from Bali</h2>
+    <p><strong>Module type:</strong> Independent Learning</p>
+    <p>Create a digital cultural postcard using words to show what you learned about Bali.</p>
+    <div class="postcard">
+      <div>
+        <h3>Front — Postcard Caption</h3>
+        <p>Choose a feature of Bali's culture, such as a temple, dance, ceremony, rice terrace or landscape. Type a short caption describing what a visitor would see.</p>
+        <textarea placeholder="Example: A traditional Balinese temple stands beside green rice terraces…"></textarea>
+      </div>
+      <div>
+        <h3>Back — Historical Message</h3>
+        <p>Write a short message explaining what you learned. Include one historical event and one cultural influence.</p>
+        <textarea placeholder="Dear…, Today I learned that…"></textarea>
+      </div>
+    </div>
+    <div class="btnrow"><button class="action success" onclick="complete('m4',this)">Mark Postcard from Bali complete</button><button class="action secondary" onclick="go('m5')">Next module →</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m5">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">5</span><span class="duration">5 min</span></div>
+    <h2>Change & Continuity Circle</h2>
+    <p><strong>Module type:</strong> Wrap-up</p>
+    <div class="grid2">
+      <div>
+        <h3>Whole-class discussion</h3>
+        <ol>
+          <li>What is the earliest event on our timeline?</li>
+          <li>Which event had a strong cultural influence?</li>
+          <li>How did the timeline help us see historical progression?</li>
+        </ol>
+      </div>
+      <div>
+        <h3>One-sentence synthesis</h3>
+        <textarea placeholder="Bali changed because…, but … continued because…"></textarea>
+      </div>
+    </div>
+    <div class="btnrow"><button class="action success" onclick="complete('m5',this)">Mark Change & Continuity Circle complete</button><button class="action secondary" onclick="go('m6')">Next module →</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m6">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">6</span><span class="duration">5 min</span></div>
+    <h2>Tree of Knowledge</h2>
+    <p><strong>Module type:</strong> Exit Ticket</p>
+    <p>Select one leaf, write your response, then place your sticky note or paper leaf on the classroom Tree of Knowledge.</p>
+    <div class="grid3">
+      <div class="exit-option" onclick="pickExit(this)"><strong>🌿 I learned…</strong><p>One new thing you learned.</p></div>
+      <div class="exit-option" onclick="pickExit(this)"><strong>❓ I still wonder…</strong><p>One question you still have.</p></div>
+      <div class="exit-option" onclick="pickExit(this)"><strong>✨ I found interesting…</strong><p>One idea that stood out.</p></div>
+    </div>
+    <textarea style="margin-top:12px" placeholder="Write your exit-ticket response…"></textarea>
+    <div class="btnrow"><button class="action success" onclick="complete('m6',this)">Mark Tree of Knowledge complete</button><button class="action secondary" onclick="go('m7')">Go to homework →</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m7">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">7</span><span class="duration">Homework</span></div>
+    <h2>Bali Then & Now</h2>
+    <p><strong>Module type:</strong> Homework</p>
+    <div class="homework-box">
+      <h3>Task</h3>
+      <p>Choose <strong>one important event</strong> from the Bali timeline and explain how it connects to Bali today.</p>
+      <ol>
+        <li>Name the event and state when it happened.</li>
+        <li>Write <strong>80–120 words</strong> explaining what happened.</li>
+        <li>Explain one effect or influence on Bali's culture, religion, society, politics, or tourism.</li>
+        <li>Add one key word or short caption that represents the event.</li>
+      </ol>
+      <h3>Success criteria</h3>
+      <ul>
+        <li>I identify a correct historical event.</li>
+        <li>I explain why it was important.</li>
+        <li>I make a clear connection between the past and Bali today.</li>
+        <li>I use my own words.</li>
+      </ul>
+    </div>
+    <h3>Draft space</h3>
+    <textarea id="hwText" placeholder="Draft your Bali Then & Now response here…"></textarea>
+    <div class="btnrow"><button class="action success" onclick="complete('m7',this)">Mark homework complete</button><button class="action secondary" onclick="go('overview')">Back to overview</button></div>
+  </div>
+</section>
+
+
+<section class="screen" id="m8">
+  <div class="card">
+    <div class="module-kicker"><span class="module-no">★</span><span class="duration">Teacher Tool</span></div>
+    <h2>Lesson Super Star</h2>
+    <p><strong>Activity type:</strong> Recognition & Bonus Points</p>
+    <p class="prompt">Type a student name, then award bonus points for positive learning behaviours and achievement during this lesson.</p>
+
+    <div class="superstar-board">
+      <div class="star-card">
+        <h3>Super Star Student</h3>
+        <label for="starName"><strong>Student name</strong></label>
+        <input id="starName" placeholder="Type student name…" oninput="updateStarName()">
+        <div class="star-name" id="starDisplay">No student selected</div>
+        <div>Total bonus points</div>
+        <div class="score" id="starTotal">0</div>
+        <div class="star-result" id="starMessage">Award points using the categories.</div>
+        <div class="btnrow">
+          <button class="action primary" onclick="saveSuperStar()">Save Super Star</button>
+          <button class="action secondary" onclick="resetSuperStar()">Reset</button>
+        </div>
+        <p id="starSaved" style="font-weight:800;color:var(--green)"></p>
+      </div>
+
+      <div>
+        <h3>Bonus categories</h3>
+        <div class="bonus-list">
+          <div class="bonus-row">
+            <div class="bonus-label"><strong>Homework Completed</strong><small>Prepared and submitted homework.</small></div>
+            <span class="counter" id="score-homework">0</span>
+            <button class="action success" onclick="addBonus('homework',1)">+1</button>
+          </div>
+          <div class="bonus-row">
+            <div class="bonus-label"><strong>Active Participation</strong><small>Contributed ideas and answered questions.</small></div>
+            <span class="counter" id="score-participation">0</span>
+            <button class="action success" onclick="addBonus('participation',1)">+1</button>
+          </div>
+          <div class="bonus-row">
+            <div class="bonus-label"><strong>Collaboration</strong><small>Worked positively with a partner or group.</small></div>
+            <span class="counter" id="score-collaboration">0</span>
+            <button class="action success" onclick="addBonus('collaboration',1)">+1</button>
+          </div>
+          <div class="bonus-row">
+            <div class="bonus-label"><strong>Historical Thinking</strong><small>Made a strong historical connection or explanation.</small></div>
+            <span class="counter" id="score-thinking">0</span>
+            <button class="action success" onclick="addBonus('thinking',1)">+1</button>
+          </div>
+          <div class="bonus-row">
+            <div class="bonus-label"><strong>On-task & Prepared</strong><small>Stayed focused and used lesson time well.</small></div>
+            <span class="counter" id="score-prepared">0</span>
+            <button class="action success" onclick="addBonus('prepared',1)">+1</button>
+          </div>
+          <div class="bonus-row">
+            <div class="bonus-label"><strong>Respect & Responsibility</strong><small>Showed respectful classroom behaviour.</small></div>
+            <span class="counter" id="score-respect">0</span>
+            <button class="action success" onclick="addBonus('respect',1)">+1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button class="action success" onclick="complete('m8',this)">Mark Lesson Super Star complete</button>
+      <button class="action secondary" onclick="go('overview')">Back to overview</button>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">Each activity is separated into its own screen within this single HTML file.</div>
+</main>
+
+<script>
+const completed = new Set(JSON.parse(localStorage.getItem('baliCompleted')||'[]'));
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+  location.hash=id;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.target));
+
+function complete(id,btn){
+  completed.add(id);
+  localStorage.setItem('baliCompleted',JSON.stringify([...completed]));
+  btn.textContent='✓ Complete';
+  btn.disabled=true;
+  updateProgress();
+}
+function updateProgress(){
+  const total=8, done=completed.size;
+  document.getElementById('progress').style.width=(done/total*100)+'%';
+  document.getElementById('progressText').textContent=done+' of '+total+' activities complete';
+  document.querySelectorAll('.screen').forEach(s=>{
+    if(completed.has(s.id)){
+      const b=s.querySelector('.success');
+      if(b){b.textContent='✓ Complete';b.disabled=true;}
+    }
+  });
+}
+
+function pickExit(el){
+  document.querySelectorAll('.exit-option').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+
+const events=[
+{id:'e1',label:'Arrival of Austronesian peoples',date:'2000 BCE'},
+{id:'e2',label:'Hinduism & Buddhism introduced',date:'1st–5th c.'},
+{id:'e3',label:'Bali becomes part of Majapahit Empire',date:'1343 CE'},
+{id:'e4',label:'Independent Balinese kingdoms rise',date:'16th c.'},
+{id:'e5',label:'Dutch colonisation',date:'1846–1908'},
+{id:'e6',label:'Japanese occupation during WWII',date:'1942–1945'},
+{id:'e7',label:'Bali joins independent Indonesia',date:'1949'},
+{id:'e8',label:'Mount Agung eruption',date:'1963'},
+{id:'e9',label:'Bali bombings affect tourism',date:'2002'}
+];
+
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function renderTimeline(){
+ const pool=document.getElementById('eventPool'), tl=document.getElementById('timeline');
+ pool.innerHTML='';tl.innerHTML='';
+ shuffle(events).forEach(ev=>{
+   const e=document.createElement('div');
+   e.className='event';e.draggable=true;e.id=ev.id;e.textContent=ev.label;
+   e.addEventListener('dragstart',x=>x.dataTransfer.setData('text/plain',ev.id));
+   pool.appendChild(e);
+ });
+ events.forEach(ev=>{
+   const s=document.createElement('div');
+   s.className='slot';s.dataset.answer=ev.id;s.innerHTML='<strong>'+ev.date+'</strong>';
+   s.addEventListener('dragover',e=>e.preventDefault());
+   s.addEventListener('drop',e=>{
+     e.preventDefault();
+     const item=document.getElementById(e.dataTransfer.getData('text/plain'));
+     if(item){const old=s.querySelector('.event');if(old)pool.appendChild(old);s.appendChild(item);}
+   });
+   tl.appendChild(s);
+ });
+ pool.addEventListener('dragover',e=>e.preventDefault());
+ pool.addEventListener('drop',e=>{e.preventDefault();const item=document.getElementById(e.dataTransfer.getData('text/plain'));if(item)pool.appendChild(item)});
+}
+function checkTimeline(){
+ let correct=0;
+ document.querySelectorAll('.slot').forEach(s=>{
+   s.classList.remove('correct','wrong');
+   const e=s.querySelector('.event');
+   if(e&&e.id===s.dataset.answer){s.classList.add('correct');correct++;}else s.classList.add('wrong');
+ });
+ document.getElementById('timelineFeedback').textContent=
+   correct===events.length?'Excellent — all 9 events are correct!':correct+' of '+events.length+' correct. Review the red boxes.';
+}
+function resetTimeline(){document.getElementById('timelineFeedback').textContent='';renderTimeline()}
+
+
+const starScores = {
+  homework:0,
+  participation:0,
+  collaboration:0,
+  thinking:0,
+  prepared:0,
+  respect:0
+};
+
+function updateStarName(){
+  const name=document.getElementById('starName').value.trim();
+  document.getElementById('starDisplay').textContent=name || 'No student selected';
+}
+function addBonus(category,points){
+  starScores[category]=(starScores[category]||0)+points;
+  document.getElementById('score-'+category).textContent=starScores[category];
+  updateStarTotal();
+}
+function updateStarTotal(){
+  const total=Object.values(starScores).reduce((a,b)=>a+b,0);
+  document.getElementById('starTotal').textContent=total;
+  const name=document.getElementById('starName').value.trim() || 'This student';
+  let message='Award points using the categories.';
+  if(total>=8) message='🌟 '+name+' is a Super Star of the lesson!';
+  else if(total>=5) message='⭐ Great work, '+name+'!';
+  else if(total>0) message='Keep going — positive learning points are adding up!';
+  document.getElementById('starMessage').textContent=message;
+}
+function resetSuperStar(){
+  Object.keys(starScores).forEach(k=>{
+    starScores[k]=0;
+    const el=document.getElementById('score-'+k);
+    if(el) el.textContent='0';
+  });
+  document.getElementById('starName').value='';
+  updateStarName();
+  updateStarTotal();
+  document.getElementById('starSaved').textContent='';
+}
+function saveSuperStar(){
+  const name=document.getElementById('starName').value.trim();
+  if(!name){
+    document.getElementById('starSaved').textContent='Please type a student name first.';
+    return;
+  }
+  const data={name, scores:{...starScores}, total:Object.values(starScores).reduce((a,b)=>a+b,0)};
+  localStorage.setItem('baliSuperStar',JSON.stringify(data));
+  document.getElementById('starSaved').textContent='Super Star record saved on this device.';
+}
+
+renderTimeline();
+updateProgress();
+const hash=location.hash.replace('#','');
+if(hash && document.getElementById(hash)) go(hash);
+else go('overview');
+</script>
+</body>
+</html>
